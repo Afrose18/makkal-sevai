@@ -99,5 +99,9 @@ app.post('/api/feedback', (req, res) => {
   writeDb(db)
   res.status(201).json({ success: true })
 })
-
+app.use(express.static(path.resolve('dist')))
+app.use((req, res) => {
+  if (req.path.startsWith('/api')) return res.status(404).json({ error: 'Not found' })
+  res.sendFile(path.resolve('dist/index.html'))
+})
 app.listen(port, () => console.log(`Makkal Sevai API running at http://localhost:${port}`))
